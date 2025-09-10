@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Chat App</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <div id="room-selection-form" class="card fade-in">
+        <h2>Join a Room</h2>
+        <div class="input-group">
+            <label for="usernameInput">Enter your username:</label>
+            <input type="text" id="usernameInput" placeholder="Your username..." autocomplete="off">
+        </div>
+        <div class="input-group">
+            <label for="roomInput">Enter room ID:</label>
+            <input type="text" id="roomInput" placeholder="Room ID..." autocomplete="off">
+        </div>
+        <div class="button-group">
+            <button id="joinButton">Join Room</button>
+            <button id="createRoomButton">Create New Room</button>
+        </div>
+        <div id="status-message" class="status-message"></div>
+    </div>
+
+    <div id="chat-page" class="hidden">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h3 id="room-name"></h3>
+                <span id="connection-status" class="status connecting">Connecting...</span>
+            </div>
+            <div id="message-area" class="message-area">
+            </div>
+            <form id="messageForm" name="messageForm">
+                <div class="message-input-area">
+                    <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off">
+                    <button type="submit" class="send-button">
+                        <svg viewBox="0 0 24 24" width="24" height="24">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.0/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+
+</body>
+</html>
